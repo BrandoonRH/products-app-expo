@@ -1,5 +1,5 @@
-import { productsAPI } from "../api/productsApi";
-import { User } from "../auth/interfaces/user.interface";
+import { productsAPI } from "@/core/api/productsApi";
+import { User } from "../interfaces/user.interface";
 
 export interface AuthResponse {
   id: string;
@@ -36,6 +36,7 @@ export const authLogin = async (email: string, password: string) => {
     return returnUserToken(data);
   } catch (error) {
     console.log(error);
+    console.log(JSON.stringify(error));
     // throw new Error('User and/or password not valid');
     return null;
   }

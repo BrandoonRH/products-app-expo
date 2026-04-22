@@ -1,14 +1,32 @@
-import { ThemedText } from "@/presentation/theme/components/themed-text";
-import React from "react";
-import { View } from "react-native";
+import ProductList from "@/presentation/products/components/ProductList";
+import { useProducts } from "@/presentation/products/hooks/useProducts";
+import { FAB } from "@/presentation/theme/components/FAB";
+import { router } from "expo-router";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 
-export default function HomeScreen() {
+const HomeScreen = () => {
+  const { productsQuery, loadNextPage } = useProducts();
+
+  if (productsQuery.isLoading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size={30} />
+      </View>
+    );
+  }
+
   return (
-    <View style={{ paddingTop: 100, paddingHorizontal: 20 }}>
-      <ThemedText style={{ fontFamily: "KanitBold" }}>HomeScreen</ThemedText>
-      <ThemedText style={{ fontFamily: "KanitRegular" }}>HomeScreen</ThemedText>
-      <ThemedText style={{ fontFamily: "KanitThin" }}>HomeScreen</ThemedText>
-      <ThemedText>HomeScreen</ThemedText>
+    <View style={{ paddingHorizontal: 10, ...StyleSheet.absoluteFillObject }}>
+      <ProductList
+        products={productsQuery.data?.pages.flatMap((page) => page) ?? []}
+        loadNextPage={loadNextPage}
+      />
+
+      <FAB
+        iconName="add-outline"
+        onPress={() => router.push("/(products-app)/product/new")}
+      />
     </View>
   );
-}
+};
+export default HomeScreen;

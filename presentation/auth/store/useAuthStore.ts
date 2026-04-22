@@ -1,4 +1,4 @@
-import { authCheckStatus, authLogin } from "@/core/actions/auth.actions";
+import { authCheckStatus, authLogin } from "@/core/auth/actions/auth.actions";
 import { User } from "@/core/auth/interfaces/user.interface";
 import { SecureStorageAdapter } from "@/helpers/adapters/secure-storage.adapter";
 import { create } from "zustand";
